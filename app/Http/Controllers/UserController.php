@@ -107,7 +107,7 @@ class UserController extends Controller
     {
         $linkId = $request->id;
 
-        Link::where('id', $linkId)->delete();
+        Link::where('id', $linkId)->where('user_id', Auth::user()->id)->delete();
         
         return back();
     }
@@ -124,7 +124,7 @@ class UserController extends Controller
             $up = 'yes';
         }
 
-        Link::where('id', $linkId)->update(['up_link' => $up]);
+        Link::where('id', $linkId)->where('user_id', Auth::user()->id)->update(['up_link' => $up]);
 
         return back();
     }
@@ -134,7 +134,7 @@ class UserController extends Controller
     {
         $linkId = $request->id;
 
-        $link = Link::where('id', $linkId)->value('link');
+        $link = Link::where('id', $linkId)->where('user_id', Auth::user()->id)->value('link');
 
         $buttons = Button::select('name')->get();
        
@@ -156,7 +156,7 @@ class UserController extends Controller
 
         $buttonId = Button::select('id')->where('name' , $button)->value('id');
 
-        Link::where('id', $linkId)->update(['link' => $link, 'button_id' => $buttonId]);
+        Link::where('id', $linkId)->where('user_id', Auth::user()->id)->update(['link' => $link, 'button_id' => $buttonId]);
 
         return redirect('/studio/links');
     }
